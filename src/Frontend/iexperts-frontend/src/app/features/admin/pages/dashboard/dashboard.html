@@ -1,0 +1,232 @@
+<div class="dashboard">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <span>🛡️</span>
+      <span class="gradient-text">iExperts</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a class="nav-item active">
+        <span>📊</span> Dashboard
+      </a>
+      <a class="nav-item" routerLink="/">
+        <span>🌐</span> Landing Page
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="admin-badge">
+        <span>👤</span>
+        <div>
+          <div class="admin-name">Admin</div>
+          <div class="admin-role">Super Admin</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="dashboard-main">
+
+    <!-- Header -->
+    <div class="dashboard-header">
+      <div>
+        <h1 class="dashboard-title">Assessment Requests</h1>
+        <p class="dashboard-subtitle">Manage and track all incoming requests</p>
+      </div>
+      <button class="btn-primary-custom" (click)="loadRequests()">
+        🔄 Refresh
+      </button>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon total">📋</div>
+        <div class="stat-info">
+          <div class="stat-value">{{ stats().total }}</div>
+          <div class="stat-label">Total Requests</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon pending">⏳</div>
+        <div class="stat-info">
+          <div class="stat-value">{{ stats().pending }}</div>
+          <div class="stat-label">Pending</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon reviewed">🔍</div>
+        <div class="stat-info">
+          <div class="stat-value">{{ stats().reviewed }}</div>
+          <div class="stat-label">Reviewed</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon completed">✅</div>
+        <div class="stat-info">
+          <div class="stat-value">{{ stats().completed }}</div>
+          <div class="stat-label">Completed</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter -->
+    <div class="filter-bar">
+      @for (status of statuses; track status) {
+        <button
+          class="filter-btn"
+          [class.active]="filterStatus() === status"
+          (click)="filterStatus.set(status)">
+          {{ status }}
+        </button>
+      }
+    </div>
+
+    <!-- Table -->
+    <div class="table-wrapper">
+      @if (isLoading()) {
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <p>Loading requests...</p>
+        </div>
+      } @else if (filteredRequests().length === 0) {
+        <div class="empty-state">
+          <div class="empty-icon">📭</div>
+          <p>No requests found</p>
+        </div>
+      } @else {
+        <table class="requests-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Full Name</th>
+              <th>Company</th>
+              <th>Service</th>
+              <th>Email</th>
+              <th>Status</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (req of filteredRequests(); track req.id) {
+              <tr (click)="selectRequest(req)">
+                <td class="id-cell">{{ req.id }}</td>
+                <td class="name-cell">
+                  <div class="name-avatar">
+                    {{ req.fullName.charAt(0) }}
+                  </div>
+                  {{ req.fullName }}
+                </td>
+                <td>{{ req.companyName }}</td>
+                <td>{{ req.requiredService }}</td>
+                <td class="email-cell">{{ req.email }}</td>
+                <td>
+                  <span class="status-badge" [class]="getStatusClass(req.status)">
+                    {{ req.status }}
+                  </span>
+                </td>
+                <td>{{ formatDate(req.createdAt) }}</td>
+                <td class="actions-cell" (click)="$event.stopPropagation()">
+                  <button class="action-btn view" (click)="selectRequest(req)">👁</button>
+                  <button class="action-btn delete" (click)="deleteRequest(req.id)">🗑</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    </div>
+
+  </main>
+
+  <!-- Modal -->
+  @if (selectedRequest()) {
+    <div class="modal-overlay" (click)="closeModal()">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+
+        <div class="modal-header">
+          <h3 class="modal-title">Request Details</h3>
+          <button class="modal-close" (click)="closeModal()">✕</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="detail-grid">
+            <div class="detail-item">
+              <span class="detail-label">Full Name</span>
+              <span class="detail-value">{{ selectedRequest()!.fullName }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Company</span>
+              <span class="detail-value">{{ selectedRequest()!.companyName }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Email</span>
+              <span class="detail-value">{{ selectedRequest()!.email }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Phone</span>
+              <span class="detail-value">{{ selectedRequest()!.phoneNumber }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Industry</span>
+              <span class="detail-value">{{ selectedRequest()!.industry }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Company Size</span>
+              <span class="detail-value">{{ selectedRequest()!.companySize }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Service</span>
+              <span class="detail-value">{{ selectedRequest()!.requiredService }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Status</span>
+              <span class="status-badge" [class]="getStatusClass(selectedRequest()!.status)">
+                {{ selectedRequest()!.status }}
+              </span>
+            </div>
+            <div class="detail-item full-width">
+              <span class="detail-label">Message</span>
+              <span class="detail-value">{{ selectedRequest()!.message }}</span>
+            </div>
+            @if (selectedRequest()!.adminNotes) {
+              <div class="detail-item full-width">
+                <span class="detail-label">Admin Notes</span>
+                <span class="detail-value">{{ selectedRequest()!.adminNotes }}</span>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Update Status -->
+        <div class="modal-footer">
+          <p class="footer-label">Update Status:</p>
+          <div class="status-actions">
+            <button
+              class="status-action-btn pending"
+              [disabled]="isUpdating() || selectedRequest()!.status === 'Pending'"
+              (click)="updateStatus(selectedRequest()!.id, AssessmentStatus.Pending)">
+              ⏳ Pending
+            </button>
+            <button
+              class="status-action-btn reviewed"
+              [disabled]="isUpdating() || selectedRequest()!.status === 'Reviewed'"
+              (click)="updateStatus(selectedRequest()!.id, AssessmentStatus.Reviewed)">
+              🔍 Reviewed
+            </button>
+            <button
+              class="status-action-btn completed"
+              [disabled]="isUpdating() || selectedRequest()!.status === 'Completed'"
+              (click)="updateStatus(selectedRequest()!.id, AssessmentStatus.Completed)">
+              ✅ Completed
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  }
+
+</div>

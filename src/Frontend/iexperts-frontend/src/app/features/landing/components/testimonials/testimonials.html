@@ -1,0 +1,80 @@
+<section class="testimonials-section section-padding" id="testimonials">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="text-center mb-5">
+      <div class="badge-orange">Client Stories</div>
+      <h2 class="section-title">
+        What Our <span>Clients Say</span>
+      </h2>
+      <p class="section-subtitle">
+        Don't just take our word for it — hear from organizations
+        we've helped protect and secure.
+      </p>
+    </div>
+
+    <!-- Testimonials Slider -->
+    <div class="testimonials-wrapper">
+
+      <!-- Main Card -->
+      <div class="testimonial-main">
+        <div class="quote-icon">"</div>
+        <p class="testimonial-text">
+          {{ testimonials[activeIndex()].text }}
+        </p>
+        <div class="testimonial-author">
+          <div class="author-avatar">
+            {{ testimonials[activeIndex()].image }}
+          </div>
+          <div class="author-info">
+            <div class="author-name">{{ testimonials[activeIndex()].name }}</div>
+            <div class="author-role">
+              {{ testimonials[activeIndex()].role }} —
+              {{ testimonials[activeIndex()].company }}
+            </div>
+          </div>
+          <div class="author-stars">
+            @for (star of getStars(testimonials[activeIndex()].rating); track $index) {
+              <span class="star">★</span>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="testimonial-controls">
+        <button class="control-btn" (click)="prev()">←</button>
+
+        <div class="dots">
+          @for (t of testimonials; track $index) {
+            <button
+              class="dot-btn"
+              [class.active]="activeIndex() === $index"
+              (click)="setActive($index)">
+            </button>
+          }
+        </div>
+
+        <button class="control-btn" (click)="next()">→</button>
+      </div>
+
+    </div>
+
+    <!-- Thumbnails -->
+    <div class="testimonials-thumbs">
+      @for (t of testimonials; track $index) {
+        <div
+          class="thumb-card card-dark"
+          [class.active]="activeIndex() === $index"
+          (click)="setActive($index)">
+          <div class="thumb-avatar">{{ t.image }}</div>
+          <div class="thumb-info">
+            <div class="thumb-name">{{ t.name }}</div>
+            <div class="thumb-company">{{ t.company }}</div>
+          </div>
+        </div>
+      }
+    </div>
+
+  </div>
+</section>

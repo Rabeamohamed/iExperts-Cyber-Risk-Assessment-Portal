@@ -1,0 +1,38 @@
+<section class="process-section section-padding" id="process">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="text-center mb-5">
+      <div class="badge-orange">How It Works</div>
+      <h2 class="section-title">
+        Our Assessment <span>Process</span>
+      </h2>
+      <p class="section-subtitle">
+        A clear, structured approach to understanding and improving
+        your organization's security posture.
+      </p>
+    </div>
+
+    <!-- Timeline -->
+    <div class="process-timeline">
+      @for (step of steps; track step.number; let last = $last) {
+        <div class="process-step">
+          <div class="step-connector">
+            <div class="step-circle">
+              <span class="step-icon">{{ step.icon }}</span>
+            </div>
+            @if (!last) {
+              <div class="connector-line"></div>
+            }
+          </div>
+          <div class="step-content card-dark">
+            <div class="step-number">{{ step.number }}</div>
+            <h3 class="step-title">{{ step.title }}</h3>
+            <p class="step-description">{{ step.description }}</p>
+          </div>
+        </div>
+      }
+    </div>
+
+  </div>
+</section>

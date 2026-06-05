@@ -1,0 +1,40 @@
+<section class="why-us-section section-padding" id="why-us">
+  <div class="container">
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      @for (stat of stats; track stat.label) {
+        <div class="stat-item">
+          <div class="stat-number gradient-text">{{ stat.number }}</div>
+          <div class="stat-label">{{ stat.label }}</div>
+        </div>
+      }
+    </div>
+
+    <!-- Header -->
+    <div class="text-center mb-5 mt-5">
+      <div class="badge-orange">Why Choose Us</div>
+      <h2 class="section-title">
+        The <span>iExperts</span> Advantage
+      </h2>
+      <p class="section-subtitle">
+        We combine deep expertise, proven methodologies, and genuine
+        partnership to deliver security outcomes that matter.
+      </p>
+    </div>
+
+    <!-- Grid -->
+    <div class="reasons-grid">
+      @for (reason of reasons; track reason.title) {
+        <div class="reason-card card-dark">
+          <div class="reason-icon">{{ reason.icon }}</div>
+          <div class="reason-content">
+            <h3 class="reason-title">{{ reason.title }}</h3>
+            <p class="reason-description">{{ reason.description }}</p>
+          </div>
+        </div>
+      }
+    </div>
+
+  </div>
+</section>

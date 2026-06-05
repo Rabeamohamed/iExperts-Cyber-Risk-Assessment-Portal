@@ -1,0 +1,49 @@
+<nav class="navbar-custom" [class.scrolled]="isScrolled()">
+  <div class="container">
+    <div class="nav-inner">
+
+      <!-- Logo -->
+      <div class="nav-logo">
+        <span class="logo-icon">🛡️</span>
+        <span class="logo-text">i<span class="gradient-text">Experts</span></span>
+      </div>
+
+      <!-- Desktop Links -->
+      <ul class="nav-links">
+        <li><a (click)="scrollTo('services')">Services</a></li>
+        <li><a (click)="scrollTo('why-us')">Why Us</a></li>
+        <li><a (click)="scrollTo('process')">Process</a></li>
+        <li><a (click)="scrollTo('testimonials')">Testimonials</a></li>
+        <li><a routerLink="/admin">Admin Dashboard</a></li>
+      </ul>
+
+      <!-- CTA -->
+      <div class="nav-cta">
+        <button class="btn-primary-custom" (click)="scrollTo('assessment')">
+          Get Assessment Request
+        </button>
+      </div>
+
+      <!-- Hamburger -->
+      <button class="hamburger" (click)="toggleMenu()">
+        <span [class.open]="isMenuOpen()"></span>
+        <span [class.open]="isMenuOpen()"></span>
+        <span [class.open]="isMenuOpen()"></span>
+      </button>
+
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" [class.open]="isMenuOpen()">
+      <a (click)="scrollTo('services')">Services</a>
+      <a (click)="scrollTo('why-us')">Why Us</a>
+      <a (click)="scrollTo('process')">Process</a>
+      <a (click)="scrollTo('testimonials')">Testimonials</a>
+      <a routerLink="/admin" (click)="isMenuOpen.set(false)">Admin</a>
+      <button class="btn-primary-custom w-100 mt-2" (click)="scrollTo('assessment')">
+        Get Assessment
+      </button>
+    </div>
+
+  </div>
+</nav>
