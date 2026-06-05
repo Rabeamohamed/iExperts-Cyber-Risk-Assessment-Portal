@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="iExperts.API/iExperts.API.csproj" />
+  <Project Path="iExperts.Application/iExperts.Application.csproj" />
+  <Project Path="iExperts.Domain/iExperts.Domain.csproj" />
+  <Project Path="iExperts.Infrastructure/iExperts.Infrastructure.csproj" />
+</Solution>
